@@ -1,0 +1,25 @@
+services:
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hospitaltickets-api
+    ports:
+      - "5000:8080"
+    environment:
+       - ASPNETCORE_ENVIRONMENT=Development
+       - ASPNETCORE_URLS=http://+:8080
+       - ASPNETCORE_HTTPS_PORT=
+    depends_on:
+      - postgres
+
+  db:
+    image: postgres:16
+    container_name: hospitaltickets-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: hospitaltickets
+    ports:
+      - "5432:5432"
